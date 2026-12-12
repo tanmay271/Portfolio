@@ -1,3 +1,12 @@
+/* ==========================================================
+   FONTS (self-hosted, see assets/fonts)
+   ========================================================== */
+@font-face{ font-family:'Teko'; font-style:normal; font-weight:400; font-display:swap; src:url('./assets/fonts/teko-latin-400-normal.woff2') format('woff2'); }
+@font-face{ font-family:'Teko'; font-style:normal; font-weight:500; font-display:swap; src:url('./assets/fonts/teko-latin-500-normal.woff2') format('woff2'); }
+@font-face{ font-family:'Share Tech Mono'; font-style:normal; font-weight:400; font-display:swap; src:url('./assets/fonts/share-tech-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face{ font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url('./assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face{ font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url('./assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+
 :root{
     --bg-color: #272b23;
     --g-selected-text:#14fe17;
@@ -34,7 +43,8 @@ li{
     list-style: none;
 }
 body{
-    font-family: 'Share Tech Mono', monospace;
+    /* Readable sans for paragraphs and lists; Teko and Share Tech Mono keep the HUD look */
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-body);
 }
@@ -43,8 +53,9 @@ body::after{
     position: fixed;
     height: 100%;
     width: 100%;
-    z-index: 15000;
+    z-index: -18; /* behind the content, over the background */
     top: 0;
+    left: 0;
     background-size: 4px;
     pointer-events: none;
     background:
@@ -60,7 +71,7 @@ img{
 }
 
 h1, h2, h3 {
-    font-family: 'Teko', sans-serif;
+    font-family: 'Teko', 'Arial Narrow', sans-serif;
     font-weight: 400;
 }
 
@@ -87,6 +98,11 @@ button:focus-visible,
     width: 100vw;
     height: 100vh;
     z-index: -20;
+}
+.background picture{
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 .background img{
     width: 100%;
@@ -128,9 +144,9 @@ button:focus-visible,
 }
 .nav-link{
     display: block;
-    padding: 14px 32px;
+    padding: 14px 24px;
     font-family: 'Teko', sans-serif;
-    font-size: 32px;
+    font-size: 30px;
     letter-spacing: 1px;
     color: var(--y-non-selected-text);
     position: relative;
@@ -433,6 +449,7 @@ main.content-wrapper > section{
     .cursor{ display: none; }
 }
 .hero-tagline{
+    font-family: 'Share Tech Mono', monospace;
     font-size: 20px;
     color: var(--text-body);
     max-width: 60ch;
@@ -440,6 +457,21 @@ main.content-wrapper > section{
     transition: opacity .6s ease;
 }
 .hero-tagline.visible{
+    opacity: 1;
+}
+.hero-availability{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    letter-spacing: .5px;
+    color: var(--accent-green);
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.hero-availability.visible{
     opacity: 1;
 }
 .stat-chip-row{
@@ -461,6 +493,15 @@ main.content-wrapper > section{
     border-radius: 20px;
     padding: 6px 14px;
     color: var(--accent-cyan);
+}
+.stat-chip-link{
+    border-color: var(--accent-magenta);
+    color: var(--accent-magenta);
+    transition: background .3s ease, box-shadow .3s ease;
+}
+.stat-chip-link:hover{
+    background: rgba(255,0,200,0.1);
+    box-shadow: 0 0 12px rgba(255,0,200,0.4);
 }
 .hero-buttons{
     display: flex;
@@ -553,7 +594,53 @@ main.content-wrapper > section{
 .work-card-side{
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
+}
+.work-summary{
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--w-selected-text);
+    margin-bottom: 12px;
+    max-width: 70ch;
+}
+.work-summary strong{
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+.work-highlights li{
+    font-size: 15px;
+}
+.work-details{
+    margin-top: 18px;
+    border-top: 1px dashed rgba(20,207,254,0.35);
+    padding-top: 12px;
+}
+.work-details summary{
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    list-style: none;
+    width: fit-content;
+}
+.work-details summary::-webkit-details-marker{ display: none; }
+.work-details summary::before{
+    content: '[+] ';
+    color: var(--accent-green);
+}
+.work-details[open] summary::before{
+    content: '[-] ';
+}
+.work-details summary:hover{
+    text-shadow: 0 0 8px var(--accent-cyan);
+}
+.work-details-body{
+    margin-top: 16px;
+}
+code{
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--accent-cyan);
 }
 .hud-list{
     margin: 0;
@@ -643,22 +730,35 @@ main.content-wrapper > section{
     object-fit: cover;
     display: block;
 }
-.live-badge{
-    position: absolute;
-    top: 12px;
-    right: 12px;
+.project-card-head{
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.badge-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.badge{
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(10,12,20,0.85);
-    border: 1px solid var(--accent-green);
-    color: var(--accent-green);
+    background: rgba(10,12,20,0.88);
+    border: 1px solid currentColor;
     font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
     letter-spacing: 1px;
     padding: 4px 10px;
     border-radius: 20px;
 }
+.badge-live{ color: var(--accent-green); }
+.badge-published{ color: var(--accent-magenta); }
+.badge-research{ color: var(--accent-cyan); }
+.badge-course{ color: #e9d27a; }
 .live-dot{
     width: 7px;
     height: 7px;
@@ -683,10 +783,110 @@ main.content-wrapper > section{
     margin: 4px 0 8px;
 }
 .project-tagline{
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text-body);
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 14px;
+}
+.project-metric{
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.metric-num{
+    font-family: 'Teko', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--accent-green);
+    text-shadow: 0 0 12px rgba(20,254,23,0.45);
+    white-space: nowrap;
+}
+.metric-label{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .3px;
+    color: var(--text-body);
+    line-height: 1.45;
+}
+
+/* More projects: compact list, no modal */
+.more-projects{
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 22px 26px;
+    border: 1px solid rgba(23,137,182,0.6);
+}
+.more-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 10px;
+}
+.more-list a{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(20,207,254,0.35);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+.more-list a:hover,
+.more-list a:focus-visible{
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 14px rgba(20,207,254,0.3);
+}
+.more-name{
+    font-family: 'Teko', sans-serif;
+    font-size: 24px;
+    color: var(--w-selected-text);
+}
+.more-name i{
+    font-size: 16px;
+    color: var(--accent-cyan);
+    margin-left: 6px;
+}
+.more-desc{
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+.more-tags{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-cyan);
+    margin-top: auto;
+}
+
+/* Skills */
+main.content-wrapper > section.skills-section{
+    min-height: auto;
+}
+.skills-panel{
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.skill-row{
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+.skill-label{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    padding-top: 5px;
 }
 
 /* PROJECT MODAL */
@@ -737,11 +937,29 @@ main.content-wrapper > section{
 .project-modal-header h2{
     font-size: 42px;
     color: var(--w-selected-text);
-    margin: 8px 0 14px;
+    margin: 8px 0 4px;
+}
+.project-modal-subtitle{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent-cyan);
+    letter-spacing: .3px;
+    margin-bottom: 14px;
+}
+.project-modal-section .hud-list li{
+    font-size: 15px;
+}
+.modal-note{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--b-non-selected-text);
+    margin-top: 12px;
+    line-height: 1.5;
 }
 .project-modal-img{
     width: 100%;
-    max-height: 320px;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border: 1px solid var(--b-non-selected-text);
     margin: 18px 0;
@@ -901,10 +1119,17 @@ main.content-wrapper > section{
     color: #fff;
 }
 .edu-description{
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--text-body);
     max-width: 75ch;
+}
+.edu-description a{
+    color: var(--accent-cyan);
+    border-bottom: 1px solid rgba(20,207,254,0.5);
+}
+.edu-description a:hover{
+    color: var(--w-selected-text);
 }
 /* ==========================================================
    CONTACT
@@ -988,7 +1213,7 @@ main.content-wrapper > section{
    RESPONSIVE
    ========================================================== */
 @media screen and (max-width: 1015px){
-    .work-exp-grid, .work-stack{
+    .work-stack{
         gap: 24px;
     }
     .timeline{
@@ -1003,6 +1228,17 @@ main.content-wrapper > section{
     .projects-grid{
         grid-template-columns: 1fr;
     }
+    .more-list{
+        grid-template-columns: 1fr;
+    }
+    .nav-link{
+        padding: 12px 14px;
+        font-size: 26px;
+    }
+    .skill-row{
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
 }
 
 @media screen and (max-width: 786px){
@@ -1016,9 +1252,42 @@ main.content-wrapper > section{
 }
 
 @media screen and (max-width: 600px){
+    /* One scrollable row so the menu never wraps or hides behind the sound button */
+    .nav-bar ul{
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-left: 56px; /* scroll area starts right of the sound button */
+        padding-right: 24px;
+        -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+                mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
+    .nav-bar ul::-webkit-scrollbar{ display: none; }
     .nav-link{
-        padding: 12px 14px;
+        padding: 12px 10px;
+        font-size: 22px;
+        white-space: nowrap;
+    }
+    .sound-settings{
+        top: 9px;
+        left: 10px;
+    }
+    main.content-wrapper > section{
+        scroll-margin-top: 56px;
+        padding: 84px 16px 60px;
+    }
+    .section-heading h2{
+        font-size: 40px;
+    }
+    .work-card{
+        padding: 18px;
+    }
+    .work-card-meta h3{
         font-size: 24px;
+    }
+    .skills-panel, .more-projects{
+        padding: 20px 18px;
     }
     .hero-panel, .work-stack{
         padding: 28px 24px;

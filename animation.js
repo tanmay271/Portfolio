@@ -1,24 +1,30 @@
 // MUSIC TOGGLE
-// Audio starts muted by default (autoplay + muted in index.html);
-// this control is how a visitor opts in to sound.
+// Nothing is downloaded until the visitor turns sound on: the <audio>
+// element has preload="none" and its file path lives in data-src.
 
-let musicBtn = document.querySelector('.sound-settings');
-let music = document.querySelector('.player');
+const musicBtn = document.querySelector('.sound-settings');
+const music = document.querySelector('.player');
 
 function toggleMusic() {
-    let soundIcon = musicBtn.querySelector('i');
+    const soundIcon = musicBtn.querySelector('i');
+    const turningOn = music.paused || music.muted;
 
-    if (music.muted) {
+    if (turningOn) {
+        if (!music.getAttribute('src')) {
+            music.src = music.dataset.src;
+        }
         music.muted = false;
         music.play().catch(function () {});
         musicBtn.classList.remove('muted');
-        soundIcon.classList.remove('fa-volume-mute');
-        soundIcon.classList.add('fa-volume-up');
+        musicBtn.setAttribute('aria-pressed', 'true');
+        musicBtn.setAttribute('aria-label', 'Turn background music off');
+        soundIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
     } else {
-        music.muted = true;
+        music.pause();
         musicBtn.classList.add('muted');
-        soundIcon.classList.remove('fa-volume-up');
-        soundIcon.classList.add('fa-volume-mute');
+        musicBtn.setAttribute('aria-pressed', 'false');
+        musicBtn.setAttribute('aria-label', 'Turn background music on');
+        soundIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
     }
 }
 
